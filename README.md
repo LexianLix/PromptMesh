@@ -7,10 +7,18 @@
 <p align="center"><strong>不用改代码发版，把 AI 策略变更变成可验证、可灰度、可秒级回滚的工程动作。</strong></p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Java-17%20%2B%20Spring%20Boot%203.5-1A636E?style=flat-square" alt="Java 17 + Spring Boot 3.5" />
+  <img src="https://img.shields.io/badge/AI%20Engine-Spring%20AI%20Sandbox-D95D39?style=flat-square" alt="Spring AI" />
+  <img src="https://img.shields.io/badge/Sync-Long%20Polling%20%2B%20Redis%20Pub%2FSub-201E1C?style=flat-square" alt="Long Polling + Redis" />
+  <img src="https://img.shields.io/badge/Stage-Architecture%20%26%20Design%20Baseline-52525B?style=flat-square" alt="Architecture Baseline" />
+</p>
+
+<p align="center">
   <a href="#结果预览">结果预览</a> ·
   <a href="#工作流">工作流</a> ·
   <a href="#系统架构">系统架构</a> ·
-  <a href="#评测方案">评测方案</a>
+  <a href="#评测方案">评测方案</a> ·
+  <a href="https://myhexu.xyz/">作者主页</a>
 </p>
 
 AI 应用上线之后，最频繁的迭代往往不在业务逻辑，而在 Prompt 模板、RAG 检索参数（Top-K、混合检索权重、重排阈值、索引集合路由）以及模型渠道与降级链路。把这些策略写死在代码里，每次微调都要重新打包发版，改坏结构化输出或检索质量时也缺少快速回退手段。PromptMesh 是一个面向 AI 应用的轻量级策略配置与灰度治理中心，通过极简 SDK 接入线上服务，在发布前校验模板契约并跑通核心回归样本，发布时通过长轮询与多级缓存实现毫秒级热更新、按用户一致性分桶灰度以及异常指标自动回滚。
@@ -101,3 +109,23 @@ PromptMesh 服务端以无状态集群部署，MySQL 持久化不可变版本快
 ## 技术参考
 
 配置推送、缓存一致性与模型集成设计参考相关开源工程与官方文档。 [Spring AI](https://docs.spring.io/spring-ai/reference/) · [Nacos](https://github.com/alibaba/nacos)
+
+---
+
+<p align="center">
+  <strong><a href="https://myhexu.xyz/">Lexian</a> 独立作品矩阵</strong><br/>
+  <sub>桌面工作台 &amp; 开源教材：</sub>
+  <a href="https://github.com/LexianLix/Codara">构川 Codara</a> ·
+  <a href="https://github.com/LexianLix/foliora">阅屿 Foliora</a> ·
+  <a href="https://github.com/LexianLix/neiora">邻栖 Neiora</a> ·
+  <a href="https://github.com/LexianLix/OpenCS-Textbooks">知序 OpenCS</a> ·
+  <a href="https://github.com/LexianLix/asteria">Asteria</a><br/>
+  <sub>移动应用 &amp; 声场：</sub>
+  <a href="https://github.com/LexianLix/ondune">音潋 Ondune</a> ·
+  <a href="https://github.com/LexianLix/manxia">漫匣 Manxia</a> ·
+  <a href="https://github.com/LexianLix/echora">聆汐 Echora</a> ·
+  <a href="https://myhexu.xyz/hexu/">禾序 Hexu</a><br/>
+  <sub>AI 工程系统：</sub>
+  <a href="https://github.com/LexianLix/PromptMesh">PromptMesh</a> ·
+  <a href="https://github.com/LexianLix/CodeVoyager">CodeVoyager</a>
+</p>
